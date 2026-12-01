@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>お申し込み｜立地防災カルテ（愛媛県の6市限定）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* 配置: 1列の入力票。上から「土地の場所（地図）→気になること→建物と家族→連絡先」。地図がいちばん大きい */
+:root {
+  --paper: #F8F8F8; --surface: #FFFFFF; --ink: #333333; --muted: #62665F; --line: #DCDDD8;
+  --forest: #587649; --forest-deep: #3F5A33; --forest-soft: #E3ECDE; --leaf: #90AF80;
+  --alert: #B5432F; --alert-soft: #FBE9E5; --amber-soft: #FFF1B8; --amber-fg: #5A4500; --on-forest: #F8F8F8;
+  --display: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.8; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)) 0 max(16px, env(safe-area-inset-right, 0px)); }
+header { padding: 28px 0 8px; }
+.eyebrow { font-size: 13px; letter-spacing: .16em; font-weight: 700; color: var(--forest); }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(25px, 6.4vw, 34px); line-height: 1.4; margin: 6px 0 10px; }
+.lead { margin: 0 0 6px; color: var(--muted); font-size: 15px; }
+.back { font-size: 14px; color: var(--forest-deep); }
+fieldset { border: 0; margin: 22px 0 0; padding: 20px 16px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
+legend { float: left; width: 100%; padding: 0; margin: 0 0 12px; font-family: var(--display); font-weight: 800; font-size: 20px; line-height: 1.4; }
+legend + * { clear: both; }
+legend .no { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 8px; border-radius: 50%; background: var(--forest); color: var(--on-forest); font-size: 16px; vertical-align: 2px; }
+label.q, .q { display: block; font-weight: 700; margin: 18px 0 6px; }
+.q small, .hint { font-weight: 400; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+.hint { display: block; margin: 4px 0 0; }
+.req { color: var(--alert); font-size: 12px; font-weight: 700; margin-left: 6px; }
+input[type=text], input[type=email], input[type=tel], input[type=date], select, textarea {
+  width: 100%; font: inherit; color: inherit; background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 12px; min-height: 48px; }
+textarea { min-height: 120px; resize: vertical; line-height: 1.7; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.btn { font: inherit; font-weight: 700; border: 1.5px solid var(--forest); background: var(--surface); color: var(--forest-deep); border-radius: 10px; padding: 0 16px; min-height: 48px; cursor: pointer; white-space: nowrap; }
+.btn[aria-pressed=true] { background: var(--forest); color: var(--on-forest); }
+#map { height: min(58vh, 430px); min-height: 300px; border-radius: 12px; border: 1px solid var(--line); margin-top: 10px; z-index: 0; }
+.maptools { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+.maptools .btn { min-height: 40px; padding: 0 14px; font-size: 14px; }
+.pinbox { margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: var(--amber-soft); color: var(--amber-fg); font-weight: 700; font-size: 15px; line-height: 1.6; }
+.pinbox.ok { background: var(--forest-soft); color: var(--forest-deep); }
+.pinbox.warn { background: var(--alert-soft); color: var(--alert); }
+.pinbox small { display: block; font-weight: 400; font-size: 13px; }
+.pin { width: 30px; height: 30px; border-radius: 50% 50% 50% 0; background: var(--alert); transform: rotate(-45deg); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.45); }
+.pin::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #fff; }
+.opts { display: grid; gap: 8px; }
+.opts label { display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 48px; cursor: pointer; }
+.opts input { width: 20px; height: 20px; accent-color: var(--forest); flex: none; }
+.opts label:has(input:checked) { border-color: var(--forest); background: var(--forest-soft); }
+.fam { display: grid; grid-template-columns: 1fr 76px 76px; gap: 8px 10px; align-items: center; }
+.fam .h { font-size: 13px; color: var(--muted); text-align: center; }
+.fam .a { font-size: 15px; line-height: 1.5; }
+.fam .a small { display: block; font-size: 12.5px; color: var(--muted); }
+.fam select { padding: 8px 6px; text-align: center; }
+.wish { display: grid; grid-template-columns: 4.4em 1fr 1fr; gap: 8px; align-items: center; margin-top: 8px; }
+.wish span { font-size: 14px; color: var(--muted); }
+.agree { display: flex; gap: 12px; align-items: flex-start; margin-top: 22px; padding: 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; }
+.agree input { width: 22px; height: 22px; margin-top: 3px; accent-color: var(--forest); flex: none; }
+.send { display: block; width: 100%; margin: 20px 0 8px; font: inherit; font-weight: 700; font-size: 18px; color: var(--on-forest); background: var(--forest); border: 0; border-radius: 999px; min-height: 60px; cursor: pointer; }
+.send:hover { background: var(--forest-deep); }
+.errs { display: none; margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: var(--alert-soft); color: var(--alert); font-weight: 700; }
+.errs ul { margin: 6px 0 0; padding-left: 1.2em; font-weight: 400; }
+.fine { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 8px 0; }
+footer { padding: 18px 0 44px; }
+.leaflet-container { font-family: var(--body); }
+@media (min-width: 560px) { .opts.two { grid-template-columns: 1fr 1fr; } fieldset { padding: 24px 24px 26px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">立地防災カルテ　愛媛県の6市限定</div>
+  <h1>先行モニターの<br>お申し込み</h1>
+  <p class="lead">先着5組・19,800円（税込）。対象は、<span class="ph">愛媛県の</span><span class="ph">新居浜市・</span><span class="ph">西条市・</span><span class="ph">四国中央市・</span><span class="ph">今治市・</span><span class="ph">東温市・</span><span class="ph">松山市</span>の土地です。</p>
+  <a class="back" href="./">← 案内ページにもどる</a>
+</header>
+
+<form id="f" novalidate>
+
+<fieldset>
+  <legend><span class="no">1</span>調べる土地の場所</legend>
+  <label class="q" for="addr">土地の住所、または地番<span class="req">必須</span></label>
+  <div class="row">
+    <input type="text" id="addr" autocomplete="off" placeholder="例：新居浜市一宮町1丁目5-1">
+    <button type="button" class="btn" id="go">地図を動かす</button>
+  </div>
+  <span class="hint" id="gomsg">住所を入れて「地図を動かす」を押すと、地図がその近くへ移ります。</span>
+
+  <div class="q">地図で、土地の上にピンを立ててください<span class="req">必須</span>
+    <small class="hint">地図を指で動かして大きくし、調べたい土地の上を1回押します。ピンは押したまま動かせます。</small></div>
+  <div class="maptools">
+    <button type="button" class="btn" id="lay-std" aria-pressed="true">地図</button>
+    <button type="button" class="btn" id="lay-pho" aria-pressed="false">航空写真</button>
+  </div>
+  <div id="map" role="application" aria-label="土地の場所を選ぶ地図"></div>
+  <div class="pinbox" id="pinbox" aria-live="polite">まだピンが立っていません。</div>
+</fieldset>
+
+<fieldset>
+  <legend><span class="no">2</span>気になっていること</legend>
+  <label class="q" for="worry" style="margin-top:0">この土地で心配なこと、知りたいこと
+    <small class="hint">例：川が近いので浸水が心配／裏に崖がある／昔は田んぼだったと聞いた　など。なければ空欄でかまいません。</small></label>
+  <textarea id="worry"></textarea>
+</fieldset>
+
+<fieldset>
+  <legend><span class="no">3</span>土地と建物のこと</legend>
+  <div class="q" style="margin-top:0">土地の状況<span class="req">必須</span></div>
+  <div class="opts" id="g-land">
+    <label><input type="radio" name="land" value="これから買う">これから買う</label>
+    <label><input type="radio" name="land" value="すでに持っている">すでに持っている</label>
+    <label><input type="radio" name="land" value="いま住んでいる">いま住んでいる</label>
+  </div>
+  <div class="q">建物の種類<span class="req">必須</span></div>
+  <div class="opts two" id="g-bld">
+    <label><input type="radio" name="bld" value="戸建て・平屋">戸建て・平屋</label>
+    <label><input type="radio" name="bld" value="戸建て・2階建て">戸建て・2階建て</label>
+    <label><input type="radio" name="bld" value="戸建て・3階建て">戸建て・3階建て</label>
+    <label><input type="radio" name="bld" value="マンションなどの集合住宅">マンションなどの集合住宅</label>
+  </div>
+  <div id="floorbox" hidden>
+    <label class="q" for="floor">お住まいになる階</label>
+    <input type="text" id="floor" inputmode="numeric" placeholder="例：3階">
+  </div>
+  <div class="q">新築の予定ですか、いまある建物ですか<span class="req">必須</span></div>
+  <div class="opts" id="g-new">
+    <label><input type="radio" name="newold" value="これから建てる">これから建てる</label>
+    <label><input type="radio" name="newold" value="いまある建物">いまある建物</label>
+    <label><input type="radio" name="newold" value="まだ決めていない">まだ決めていない</label>
+  </div>
+  <div id="yearbox" hidden>
+    <label class="q" for="year">建てた年<small>（わかる範囲で）</small></label>
+    <input type="text" id="year" placeholder="例：1995年ごろ">
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend><span class="no">4</span>ご家族の人数</legend>
+  <span class="hint" style="margin:0 0 12px">備蓄の数を出すのに使います。住む予定の人数をお選びください。<span class="req">必須</span></span>
+  <div class="fam" id="fam">
+    <div></div><div class="h">男性</div><div class="h">女性</div>
+    <div class="a">大人<small>中学生〜64歳</small></div><select data-k="大人" data-s="男" aria-label="大人・男性"></select><select data-k="大人" data-s="女" aria-label="大人・女性"></select>
+    <div class="a">子ども<small>3歳〜小学生</small></div><select data-k="子ども（3歳〜小学生）" data-s="男" aria-label="子ども・男性"></select><select data-k="子ども（3歳〜小学生）" data-s="女" aria-label="子ども・女性"></select>
+    <div class="a">乳幼児<small>2歳以下</small></div><select data-k="2歳以下" data-s="男" aria-label="乳幼児・男性"></select><select data-k="2歳以下" data-s="女" aria-label="乳幼児・女性"></select>
+    <div class="a">65歳以上</div><select data-k="65歳以上" data-s="男" aria-label="65歳以上・男性"></select><select data-k="65歳以上" data-s="女" aria-label="65歳以上・女性"></select>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend><span class="no">5</span>ご連絡先と、説明のご希望日</legend>
+  <label class="q" for="name" style="margin-top:0">お名前<span class="req">必須</span></label>
+  <input type="text" id="name" autocomplete="name">
+  <label class="q" for="mail">メールアドレス<span class="req">必須</span><small class="hint">カルテはメールでお送りします。</small></label>
+  <input type="email" id="mail" autocomplete="email" inputmode="email">
+  <label class="q" for="tel">電話番号<span class="req">必須</span><small class="hint">日中につながる番号</small></label>
+  <input type="tel" id="tel" autocomplete="tel" inputmode="tel">
+  <div class="q">オンライン説明（30分）のご希望日時<span class="req">第1希望は必須</span>
+    <small class="hint">カルテは、ご入金の確認から7日以内にお送りします。そのあとの日をお選びください。</small></div>
+  <div class="wish"><span>第1希望</span><input type="date" id="d1" aria-label="第1希望の日"><select id="t1" aria-label="第1希望の時間帯"></select></div>
+  <div class="wish"><span>第2希望</span><input type="date" id="d2" aria-label="第2希望の日"><select id="t2" aria-label="第2希望の時間帯"></select></div>
+  <div class="wish"><span>第3希望</span><input type="date" id="d3" aria-label="第3希望の日"><select id="t3" aria-label="第3希望の時間帯"></select></div>
+</fieldset>
+
+<label class="agree"><input type="checkbox" id="agree"><span>カルテは公開されている地図と資料をもとにした目安であること、現地調査は行わないことを確認しました。<span class="req">必須</span></span></label>
+
+<div class="errs" id="errs" role="alert"></div>
+<button type="submit" class="send">この内容で申し込む</button>
+<p class="fine">送信すると、Googleフォームの「回答を記録しました」という画面に切り替わります。そのあと、ささき建設からメールでお振込先をご案内します。</p>
+<p class="fine">地図がうまく動かないときは、<a href="https://docs.google.com/forms/d/e/1FAIpQLSett38_NzfHNYY_ZjQvuFEZ6Yd5rZQ-r49FPxwLOulmQkNcfQ/viewform" target="_blank" rel="noopener">こちらのフォーム</a>からお申し込みください。</p>
+</form>
+
+<footer>
+  <p class="fine">いただいた内容は、カルテの作成とご連絡のために使います。<br>地図：国土地理院の地理院タイル。© ささき建設株式会社</p>
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function () {
+  var ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSett38_NzfHNYY_ZjQvuFEZ6Yd5rZQ-r49FPxwLOulmQkNcfQ/formResponse';
+  var E = { name: 18921998, mail: 175933429, addr: 1807675457, pin: 383429305, land: 1961268989, bld: 100600786, floor: 73229385,
+            newold: 1096511315, year: 1445289108, fam: 130845610, worry: 242485525, wish: 674955218, tel: 1627875244, agree: 539440754 };
+  var AGREE = 'カルテは公開されている地図と資料をもとにした目安であること、現地調査は行わないことを確認しました';
+  var CITY = { '38201': '松山市', '38202': '今治市', '38205': '新居浜市', '38206': '西条市', '38213': '四国中央市', '38215': '東温市' };
+  var $ = function (id) { return document.getElementById(id); };
+
+  // 選ぶ欄の中身
+  document.querySelectorAll('#fam select').forEach(function (s) {
+    for (var i = 0; i <= 6; i++) { var o = document.createElement('option'); o.value = i; o.textContent = i + '人'; s.appendChild(o); }
+  });
+  ['t1', 't2', 't3'].forEach(function (id) {
+    ['時間帯を選ぶ', '午前（9〜12時）', '午後（13〜17時）', '夜（18時以降）', 'いつでもよい'].forEach(function (t, i) {
+      var o = document.createElement('option'); o.value = i ? t : ''; o.textContent = t; $(id).appendChild(o);
+    });
+  });
+  var today = new Date(); var iso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  ['d1', 'd2', 'd3'].forEach(function (id) { $(id).min = iso; });
+
+  // 選んだ答えで出し入れする欄
+  document.querySelectorAll('input[name=bld]').forEach(function (r) { r.addEventListener('change', function () { $('floorbox').hidden = r.value.indexOf('集合住宅') < 0 || !r.checked; }); });
+  document.querySelectorAll('input[name=newold]').forEach(function (r) { r.addEventListener('change', function () { $('yearbox').hidden = r.value !== 'いまある建物' || !r.checked; }); });
+
+  // 地図
+  var pin = null, pinInfo = '', map = null;
+  var box = $('pinbox');
+  function setBox(cls, html) { box.className = 'pinbox' + (cls ? ' ' + cls : ''); box.innerHTML = html; }
+  function getJSON(u) { return fetch(u).then(function (r) { return r.json(); }); }
+  function describe(ll) {
+    var lat = ll.lat.toFixed(6), lon = ll.lng.toFixed(6);
+    pinInfo = '';
+    setBox('ok', 'ピンを立てました。<small>場所を確かめています…</small>');
+    getJSON('https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=' + lat + '&lon=' + lon).then(function (d) {
+      var r = d && d.results; if (!pin) return;
+      var code = r && r.muniCd ? String(r.muniCd) : '', town = r && r.lv01Nm && r.lv01Nm !== '－' ? r.lv01Nm : '';
+      if (CITY[code]) { pinInfo = CITY[code] + town + ' 付近'; setBox('ok', 'ピンの場所：' + pinInfo + '<small>ちがう場合は、地図を押し直すか、ピンを動かしてください。</small>'); }
+      else { pinInfo = '対象の6市の外（市区町村コード ' + (code || '不明') + '）' + (town ? ' ' + town + ' 付近' : ''); setBox('warn', 'ピンの場所が、対象の6市の外のようです。<small>いまお受けしているのは、新居浜市・西条市・四国中央市・今治市・東温市・松山市の土地です。場所をお確かめください。</small>'); }
+    }).catch(function () { if (pin) setBox('ok', 'ピンを立てました。<small>ちがう場合は、地図を押し直すか、ピンを動かしてください。</small>'); });
+  }
+  function place(ll) {
+    if (!pin) {
+      pin = L.marker(ll, { draggable: true, autoPan: true, icon: L.divIcon({ className: '', html: '<div class="pin"></div>', iconSize: [30, 30], iconAnchor: [15, 34] }) }).addTo(map);
+      pin.on('dragend', function () { describe(pin.getLatLng()); });
+    } else pin.setLatLng(ll);
+    describe(ll);
+  }
+  try {
+    map = L.map('map', { center: [33.86, 133.16], zoom: 9, minZoom: 8, maxZoom: 18, zoomControl: true });
+    var att = '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院</a>';
+    var std = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', { maxZoom: 18, attribution: att });
+    var pho = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg', { maxZoom: 18, attribution: att });
+    std.addTo(map);
+    function layer(which) {
+      if (which === 'pho') { map.removeLayer(std); pho.addTo(map); } else { map.removeLayer(pho); std.addTo(map); }
+      $('lay-std').setAttribute('aria-pressed', which === 'std'); $('lay-pho').setAttribute('aria-pressed', which === 'pho');
+    }
+    $('lay-std').addEventListener('click', function () { layer('std'); });
+    $('lay-pho').addEventListener('click', function () { layer('pho'); });
+    map.on('click', function (e) { place(e.latlng); });
+  } catch (e) { setBox('warn', '地図を読み込めませんでした。<small>ページを開き直すか、下の「こちらのフォーム」からお申し込みください。</small>'); }
+
+  // 住所から地図を動かす
+  function goAddr() {
+    var q = $('addr').value.trim(), msg = $('gomsg');
+    if (!q) { msg.textContent = '住所を入れてから押してください。'; return; }
+    if (!map) return;
+    msg.textContent = '探しています…';
+    if (!/県|都|道|府/.test(q.slice(0, 4))) q = '愛媛県' + q;
+    getJSON('https://msearch.gsi.go.jp/address-search/AddressSearch?q=' + encodeURIComponent(q)).then(function (r) {
+      if (!r || !r.length) { msg.textContent = '見つかりませんでした。町の名前までにして試すか、地図を指で動かしてください。'; return; }
+      var c = r[0].geometry.coordinates; map.setView([c[1], c[0]], 16);
+      msg.textContent = '「' + r[0].properties.title + '」の近くを表示しました。地図を大きくして、土地の上を押してください。「航空写真」にすると建物や畑が見分けやすくなります。';
+    }).catch(function () { msg.textContent = '住所から探せませんでした。地図を指で動かしてください。'; });
+  }
+  $('go').addEventListener('click', goAddr);
+  $('addr').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); goAddr(); } });
+
+  // 送信
+  function radio(n) { var r = document.querySelector('input[name=' + n + ']:checked'); return r ? r.value : ''; }
+  function wd(s) { var d = new Date(s + 'T00:00:00'); return (d.getMonth() + 1) + '月' + d.getDate() + '日（' + '日月火水木金土'.charAt(d.getDay()) + '）'; }
+  $('f').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var err = [], v = {};
+    v.addr = $('addr').value.trim(); if (!v.addr) err.push('土地の住所、または地番');
+    if (!pin) err.push('地図のピン（土地の上を1回押してください）');
+    v.land = radio('land'); if (!v.land) err.push('土地の状況');
+    v.bld = radio('bld'); if (!v.bld) err.push('建物の種類');
+    v.newold = radio('newold'); if (!v.newold) err.push('新築の予定か、いまある建物か');
+    var fam = [], total = 0, by = {};
+    document.querySelectorAll('#fam select').forEach(function (s) { var n = +s.value; if (n) { total += n; (by[s.dataset.k] = by[s.dataset.k] || []).push(s.dataset.s + n); } });
+    Object.keys(by).forEach(function (k) { fam.push(k + ' ' + by[k].join('・')); });
+    if (!total) err.push('ご家族の人数');
+    v.name = $('name').value.trim(); if (!v.name) err.push('お名前');
+    v.mail = $('mail').value.trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.mail)) err.push('メールアドレス');
+    v.tel = $('tel').value.trim(); if (!v.tel) err.push('電話番号');
+    var wish = [];
+    [1, 2, 3].forEach(function (i) { var d = $('d' + i).value, t = $('t' + i).value; if (d) wish.push('第' + i + '希望 ' + wd(d) + (t ? ' ' + t : '')); });
+    if (!$('d1').value || !$('t1').value) err.push('説明のご希望日時（第1希望の日と時間帯）');
+    if (!$('agree').checked) err.push('最後のご確認のチェック');
+    var eb = $('errs');
+    if (err.length) {
+      eb.innerHTML = 'まだ入っていない所があります。<ul><li>' + err.join('</li><li>') + '</li></ul>'; eb.style.display = 'block';
+      eb.scrollIntoView({ block: 'center' }); return;
+    }
+    eb.style.display = 'none';
+    var ll = pin.getLatLng();
+    var data = {};
+    data[E.name] = v.name; data[E.mail] = v.mail; data[E.addr] = v.addr;
+    data[E.pin] = '地図のピン：緯度 ' + ll.lat.toFixed(6) + '／経度 ' + ll.lng.toFixed(6) + (pinInfo ? '（' + pinInfo + '）' : '');
+    data[E.land] = v.land; data[E.bld] = v.bld; data[E.floor] = $('floorbox').hidden ? '' : $('floor').value.trim();
+    data[E.newold] = v.newold; data[E.year] = $('yearbox').hidden ? '' : $('year').value.trim();
+    data[E.fam] = fam.join('、') + '（計' + total + '人）';
+    data[E.worry] = $('worry').value.trim() || 'なし';
+    data[E.wish] = wish.join('、'); data[E.tel] = v.tel; data[E.agree] = AGREE;
+    var form = document.createElement('form'); form.method = 'POST'; form.action = ACTION; form.acceptCharset = 'UTF-8'; form.style.display = 'none';
+    Object.keys(data).forEach(function (k) { if (data[k] === '') return; var i = document.createElement('input'); i.type = 'hidden'; i.name = 'entry.' + k; i.value = data[k]; form.appendChild(i); });
+    document.body.appendChild(form);
+    document.querySelector('.send').textContent = '送信しています…';
+    form.submit();
+  });
+})();
+</script>
+</body>
+</html>
