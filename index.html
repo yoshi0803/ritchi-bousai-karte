@@ -128,6 +128,8 @@ section { padding-block: 58px; }
 .who { display: grid; gap: 22px; }
 .who .name { font-family: var(--display); font-size: 24px; font-weight: 800; }
 .who .role { font-size: 14px; color: var(--muted); }
+.who .photo { display: block; width: 100%; max-width: 300px; height: auto; margin-top: 12px; border-radius: 10px; }
+.who .lead-q { font-family: var(--display); font-size: 21px; font-weight: 800; line-height: 1.6; color: var(--ink); }
 blockquote { margin: 0; padding: 0 0 0 18px; border-left: 4px solid var(--leaf); font-size: 16px; }
 
 .limits { margin: 0; padding-left: 1.2em; font-size: 15px; }
@@ -347,10 +349,13 @@ footer { padding-block: 26px 90px; font-size: 13px; color: var(--muted); }
 <section><div class="wrap">
   <div class="who">
     <div><div class="eyebrow">つくる人</div>
-      <div class="name" style="margin-top:8px">佐々木 佳範</div>
-      <div class="role">ささき建設株式会社 代表／建築士・防災士<br>愛媛県四国中央市で、新築とリノベーションを手がける工務店です。<br>一級建築士事務所（愛媛県知事登録 第2494号）</div></div>
-    <blockquote><p>自分の家を建てる土地を、このやり方で調べました。洪水の想定の中にあり、近くの避難場所も同じ色の中でした。平屋の計画だったので、地盤の高さから考え直しています。</p>
-      <p>知らずに建てるのと、知ったうえで建てるのとでは、家の形が変わります。土地のリスクは、建て方と備えで応えられることが多い。そのことを、家を建てる側の言葉でお伝えします。</p></blockquote>
+      <img class="photo" src="img/owner.jpg" alt="佐々木 佳範の写真" width="560" height="644" loading="lazy">
+      <div class="name" style="margin-top:14px">佐々木 佳範</div>
+      <div class="role">ささき建設株式会社 代表／建築士・防災士<br>地元は新居浜市。<br>愛媛県四国中央市で創業37年、新築とリノベーションを手がける工務店です。<br>一級建築士事務所（愛媛県知事登録 第2494号）</div></div>
+    <blockquote><p class="lead-q">このふるさとが好きだから、<br>この土地のことを、まっすぐお伝えしたい。</p>
+      <p>地元は新居浜市。会社は、となりの四国中央市で創業37年になります。どちらも、山と瀬戸内の海にはさまれた町です。山からの水は川になって町を流れ、海ぞいには埋め立ての土地が広がります。暮らしやすく、美しい町です。そのぶん、土地ごとに、気をつけたいことが少しずつ違います。</p>
+      <p>私は建築士として家のつくりを考え、防災士として、もしもの日の動き方を考えています。土地のことがわかれば、その両方から答えが出せます。床の高さ、窓の位置、逃げる道、備えを置く場所。土地を知ると、家の形が変わります。</p>
+      <p>ハザードマップは、怖がるための地図ではありません。この土地で長く安心して暮らすための地図です。愛媛で家を建てる人に、建てる側の言葉で、わかりやすくお伝えします。</p></blockquote>
   </div>
 </div></section>
 
