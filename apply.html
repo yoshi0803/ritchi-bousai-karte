@@ -70,6 +70,34 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 footer { padding: 18px 0 44px; }
 .leaflet-container { font-family: var(--body); }
 @media (min-width: 560px) { .opts.two { grid-template-columns: 1fr 1fr; } fieldset { padding: 24px 24px 26px; } }
+
+/* パターンB：値引きの見せ方 */
+.deal { margin: 14px 0 12px; padding: 16px 16px 14px; border-radius: 14px; background: var(--surface); border: 2px solid var(--alert); }
+.deal-tag { display: inline-block; background: var(--alert); color: #fff; font-weight: 700; font-size: 14px; letter-spacing: .06em; border-radius: 999px; padding: 2px 14px; }
+.deal-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; }
+.deal .k { display: block; font-size: 12.5px; color: var(--muted); font-weight: 700; letter-spacing: .04em; }
+.deal .was s { font-family: var(--display); font-size: 22px; font-weight: 800; color: var(--muted); text-decoration-thickness: 2px; text-decoration-color: var(--alert); font-variant-numeric: tabular-nums; }
+.deal .was small, .deal .now small { font-size: 13px; font-family: var(--body); font-weight: 700; margin-left: 2px; }
+.deal .arrow { font-size: 26px; color: var(--alert); font-weight: 700; line-height: 1; }
+.deal .now .k { color: var(--alert); }
+.deal .now b { font-family: var(--display); font-size: 44px; font-weight: 800; line-height: 1.1; color: var(--alert); font-variant-numeric: tabular-nums; }
+.deal .off { margin-top: 8px; display: inline-block; background: var(--alert-soft, #FBE9E5); color: var(--alert); font-weight: 700; font-size: 15px; border-radius: 8px; padding: 2px 10px; }
+.deal .note { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+.pricebox .deal { margin: 8px 0 4px; background: var(--surface); }
+.pricebox .deal .now b { font-size: 40px; }
+/* 幅がせまい所（スマホ・料金の箱）は、前の値段の下に矢印、その下に今の値段 */
+.pricebox .deal-row { flex-direction: column; align-items: flex-start; gap: 0; }
+.pricebox .deal .arrow { transform: rotate(90deg); margin: 2px 0 2px 28px; }
+@media (max-width: 520px) {
+  .deal-row { flex-direction: column; align-items: flex-start; gap: 0; }
+  .deal .arrow { transform: rotate(90deg); margin: 2px 0 2px 28px; }
+}
+.cta-note s, .bar s { color: var(--muted); font-weight: 400; }
+.final .cta-note s { color: inherit; opacity: .75; }
+.hero .cta-note { font-size: 15px; color: var(--ink); }
+.hero .cta-note .tag { display: inline-block; background: var(--alert); color: #fff; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 0 10px; margin-right: 6px; }
+.hero .cta-note b { color: var(--alert); font-family: var(--display); font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.bar b { color: var(--alert); }
 </style>
 </head>
 <body>
@@ -77,7 +105,17 @@ footer { padding: 18px 0 44px; }
 <header>
   <div class="eyebrow">立地防災カルテ　愛媛県の6市限定</div>
   <h1>先行モニターの<br>お申し込み</h1>
-  <p class="lead">先着5組・19,800円（税込）。対象は、<span class="ph">愛媛県の</span><span class="ph">新居浜市・</span><span class="ph">西条市・</span><span class="ph">四国中央市・</span><span class="ph">今治市・</span><span class="ph">東温市・</span><span class="ph">松山市</span>の土地です。</p>
+  <div class="deal">
+  <span class="deal-tag">先着5組だけ</span>
+  <div class="deal-row">
+    <div class="was"><span class="k">モニター終了後の価格</span><s>39,800</s><small>円（税込）</small></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="now"><span class="k">先行モニター価格</span><b>19,800</b><small>円（税込）</small></div>
+  </div>
+  <span class="off">20,000円おトク</span>
+  <p class="note">※39,800円（税込）は、先行モニター（先着5組）の受付が終わったあとにお申し込みいただく場合の価格です。</p>
+</div>
+  <p class="lead">対象は、<span class="ph">愛媛県の</span><span class="ph">新居浜市・</span><span class="ph">西条市・</span><span class="ph">四国中央市・</span><span class="ph">今治市・</span><span class="ph">東温市・</span><span class="ph">松山市</span>の土地です。</p>
   <a class="back" href="./">← 案内ページにもどる</a>
 </header>
 

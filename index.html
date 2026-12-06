@@ -167,6 +167,34 @@ footer { padding-block: 26px 90px; font-size: 13px; color: var(--muted); }
   footer { padding-bottom: 40px; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* パターンB：値引きの見せ方 */
+.deal { margin: 14px 0 12px; padding: 16px 16px 14px; border-radius: 14px; background: var(--surface); border: 2px solid var(--alert); }
+.deal-tag { display: inline-block; background: var(--alert); color: #fff; font-weight: 700; font-size: 14px; letter-spacing: .06em; border-radius: 999px; padding: 2px 14px; }
+.deal-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; }
+.deal .k { display: block; font-size: 12.5px; color: var(--muted); font-weight: 700; letter-spacing: .04em; }
+.deal .was s { font-family: var(--display); font-size: 22px; font-weight: 800; color: var(--muted); text-decoration-thickness: 2px; text-decoration-color: var(--alert); font-variant-numeric: tabular-nums; }
+.deal .was small, .deal .now small { font-size: 13px; font-family: var(--body); font-weight: 700; margin-left: 2px; }
+.deal .arrow { font-size: 26px; color: var(--alert); font-weight: 700; line-height: 1; }
+.deal .now .k { color: var(--alert); }
+.deal .now b { font-family: var(--display); font-size: 44px; font-weight: 800; line-height: 1.1; color: var(--alert); font-variant-numeric: tabular-nums; }
+.deal .off { margin-top: 8px; display: inline-block; background: var(--alert-soft, #FBE9E5); color: var(--alert); font-weight: 700; font-size: 15px; border-radius: 8px; padding: 2px 10px; }
+.deal .note { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+.pricebox .deal { margin: 8px 0 4px; background: var(--surface); }
+.pricebox .deal .now b { font-size: 40px; }
+/* 幅がせまい所（スマホ・料金の箱）は、前の値段の下に矢印、その下に今の値段 */
+.pricebox .deal-row { flex-direction: column; align-items: flex-start; gap: 0; }
+.pricebox .deal .arrow { transform: rotate(90deg); margin: 2px 0 2px 28px; }
+@media (max-width: 520px) {
+  .deal-row { flex-direction: column; align-items: flex-start; gap: 0; }
+  .deal .arrow { transform: rotate(90deg); margin: 2px 0 2px 28px; }
+}
+.cta-note s, .bar s { color: var(--muted); font-weight: 400; }
+.final .cta-note s { color: inherit; opacity: .75; }
+.hero .cta-note { font-size: 15px; color: var(--ink); }
+.hero .cta-note .tag { display: inline-block; background: var(--alert); color: #fff; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 0 10px; margin-right: 6px; }
+.hero .cta-note b { color: var(--alert); font-family: var(--display); font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.bar b { color: var(--alert); }
 </style>
 </head>
 <body>
@@ -175,10 +203,10 @@ footer { padding-block: 26px 90px; font-size: 13px; color: var(--muted); }
   <div class="grid">
     <div>
       <div class="eyebrow">立地防災カルテ　愛媛県の6市限定</div>
-      <h1><span class="ph">ハザードマップは見た。</span><br><span class="ph">で、うちは</span><span class="ph"><em>どう建てれば</em>いい？</span></h1>
-      <p class="sub">住所ひとつから、その土地の災害リスクを調べます。建築士で防災士の工務店が、建て方・備え・避難に置き換えてお渡しします。</p>
-      <a class="cta" href="#apply">先行モニターに申し込む</a>
-      <span class="cta-note">先着5組　19,800円（税込）</span>
+      <h1><span class="ph">買う前に、</span><br><span class="ph">この土地の<em>「もしも」</em>を</span><span class="ph">見ておく。</span></h1>
+      <p class="sub">住所ひとつで、この土地の水・揺れ・地盤を調べます。建築士で防災士の工務店が、分かったことを建て方・備え・避難に置き換えてお渡しします。</p>
+      <a class="cta" href="#apply">この土地の「もしも」を見ておく</a>
+      <span class="cta-note"><span class="tag">先着5組だけ</span><s>39,800円</s> → <b>19,800</b>円（税込）</span>
       <p class="fine" style="margin:14px 0 0">対象の地域：<span class="ph">愛媛県の</span><span class="ph">新居浜市・</span><span class="ph">西条市・</span><span class="ph">四国中央市・</span><span class="ph">今治市・</span><span class="ph">東温市・</span><span class="ph">松山市</span></p>
     </div>
     <div class="shot">
@@ -288,11 +316,18 @@ footer { padding-block: 26px 90px; font-size: 13px; color: var(--muted); }
       <li><b>公式の地図へのリンク集</b><span>その土地の位置で開く、重ねるハザードマップや地理院地図へのリンクです。</span></li>
     </ul>
     <div class="pricebox">
-      <div class="lbl">先行モニター</div>
-      <div class="yen">19,800<small>円（税込）</small></div>
+      <div class="deal">
+  <span class="deal-tag">先着5組だけ</span>
+  <div class="deal-row">
+    <div class="was"><span class="k">モニター終了後の価格</span><s>39,800</s><small>円（税込）</small></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="now"><span class="k">先行モニター価格</span><b>19,800</b><small>円（税込）</small></div>
+  </div>
+  <span class="off">20,000円おトク</span>
+</div>
       <dl><dt>定員</dt><dd>先着5組</dd><dt>お届け</dt><dd>ご入金の確認から7日以内</dd><dt>地域</dt><dd><span class="ph">愛媛県の</span><span class="ph">新居浜市・</span><span class="ph">西条市・</span><span class="ph">四国中央市・</span><span class="ph">今治市・</span><span class="ph">東温市・</span><span class="ph">松山市</span></dd><dt>建物</dt><dd>戸建て・マンション</dd></dl>
       <a class="cta" href="#apply">申し込みへ進む</a>
-      <p class="fine" style="margin:12px 0 0">モニターの方には、お届け後に感想のアンケートをお願いします。</p>
+      <p class="fine" style="margin:12px 0 0">モニターの方には、お届け後に感想のアンケートをお願いします。<br>※39,800円（税込）は、先行モニター（先着5組）の受付が終わったあとにお申し込みいただく場合の価格です。</p>
     </div>
   </div>
 </div></section>
@@ -346,7 +381,7 @@ footer { padding-block: 26px 90px; font-size: 13px; color: var(--muted); }
 
 <section class="final" id="apply"><div class="wrap">
   <h2><span class="ph">土地を決める前に。</span><span class="ph">家を描く前に。</span></h2>
-  <p>先行モニターは先着5組、19,800円（税込）です。カルテと、建築士・防災士によるオンライン説明（30分）をお届けします。対象は、<span class="ph">愛媛県の</span><span class="ph">新居浜市・</span><span class="ph">西条市・</span><span class="ph">四国中央市・</span><span class="ph">今治市・</span><span class="ph">東温市・</span><span class="ph">松山市</span>の土地です。</p>
+  <p>先行モニターは先着5組だけ、<s>39,800円</s>のところ<b>19,800円（税込）</b>です。カルテと、建築士・防災士によるオンライン説明（30分）をお届けします。対象は、<span class="ph">愛媛県の</span><span class="ph">新居浜市・</span><span class="ph">西条市・</span><span class="ph">四国中央市・</span><span class="ph">今治市・</span><span class="ph">東温市・</span><span class="ph">松山市</span>の土地です。</p>
   <a class="cta" id="applybtn" href="https://yoshi0803.github.io/ritchi-bousai-karte/apply.html" target="_blank" rel="noopener">地図で場所を選んで申し込む</a>
   <span class="cta-note" id="applynote"></span>
 </div></section>
@@ -359,7 +394,7 @@ footer { padding-block: 26px 90px; font-size: 13px; color: var(--muted); }
       <tr><th>所在地</th><td>〒799-0721 愛媛県四国中央市土居町上野2950-1</td></tr>
       <tr><th>電話番号</th><td>0896-29-5811（受付 9時〜19時）</td></tr>
       <tr><th>メール</th><td><a href="mailto:sasakikensetu.en@gmail.com">sasakikensetu.en@gmail.com</a></td></tr>
-      <tr><th>販売価格</th><td>19,800円（税込）</td></tr>
+      <tr><th>販売価格</th><td>19,800円（税込）。先行モニター（先着5組）の価格です。受付の終了後は39,800円（税込）です。</td></tr>
       <tr><th>代金以外の費用</th><td>振込手数料と、オンライン説明の通信料はお客様のご負担です。</td></tr>
       <tr><th>支払方法・時期</th><td>銀行振込（前払い）。お申し込みのあと、メールで振込先をお知らせします。お申し込みから5日以内にお振り込みください。</td></tr>
       <tr><th>提供の時期</th><td>ご入金の確認から7日以内にカルテをお送りします。</td></tr>
@@ -370,7 +405,7 @@ footer { padding-block: 26px 90px; font-size: 13px; color: var(--muted); }
 
 <footer><div class="wrap narrow">見本カルテの地図は、「ハザードマップポータルサイト」および国土地理院の地理院タイルを加工して作成したものです。<br>© ささき建設株式会社</div></footer>
 
-<div class="bar" id="bar" hidden><span>先行モニター　19,800円（税込）<br>先着5組</span><a class="cta" href="#apply">申し込む</a></div>
+<div class="bar" id="bar" hidden><span>先着5組だけ　<s>39,800円</s><br>→ <b>19,800円</b>（税込）</span><a class="cta" href="#apply">申し込む</a></div>
 
 <script>
 (function () {
