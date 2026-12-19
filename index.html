@@ -1,399 +1,185 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
-<meta name="description" content="愛媛県の新居浜・西条・四国中央・今治・東温・松山の土地が対象。住所ひとつから、その土地の災害リスクと、建て方・避難・備えをA4で3ページにまとめます。建築士・防災士がオンラインでご説明します。">
-<meta property="og:title" content="立地防災カルテ（愛媛県の6市限定）｜ささき建設">
-<meta property="og:description" content="愛媛県の新居浜・西条・四国中央・今治・東温・松山の土地が対象。住所ひとつから、その土地の災害リスクと、建て方・避難・備えをA4で3ページにまとめます。建築士・防災士がオンラインでご説明します。">
-<meta property="og:type" content="website">
-<title>立地防災カルテ（愛媛県の6市限定）｜ささき建設</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<style>
-/* 配置: 1列の読み物。区切りは「実際の土地の断面の線」、評価は地図の凡例と同じ色札。飾りはこの2つだけ */
-:root {
-  --paper: #F8F8F8; --surface: #FFFFFF; --ink: #333333; --muted: #62665F; --line: #DCDDD8;
-  --forest: #587649; --forest-deep: #3F5A33; --forest-soft: #E3ECDE; --leaf: #90AF80; --soil: #C9B79C; --soil-line: #6B4F2A;
-  --alert: #B5432F; --alert-fg: #FFFFFF; --amber: #E8B23A; --amber-fg: #3A2C00; --todo: #FFF1B8; --todo-fg: #5A4500;
-  --on-forest: #F8F8F8;
-  --display: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
-  --body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="description" content="愛媛県の新居浜・西条・四国中央・今治・東温・松山の土地が対象。住所ひとつから、その土地の災害リスクと、建て方・避難・備えをA4で3ページにまとめます。建築士・防災士がオンラインでご説明します。"><meta property="og:title" content="立地防災カルテ（愛媛県の6市限定）｜ささき建設"><meta property="og:description" content="愛媛県の新居浜・西条・四国中央・今治・東温・松山の土地が対象。住所ひとつから、その土地の災害リスクと、建て方・避難・備えをA4で3ページにまとめます。建築士・防災士がオンラインでご説明します。"><meta property="og:type" content="website"><title>立地防災カルテ（愛媛県の6市限定）｜ささき建設</title><style>*{box-sizing:border-box}
+body{margin:0;background:#fcfaf3;color:#153f3d;font:16px/1.95 "Yu Gothic Medium","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;letter-spacing:.035em}
+html{scroll-padding-top:18px}
+h1,h2,h3,p,figure{margin:0}
+a{color:inherit;text-underline-offset:5px}
+a,button,summary{touch-action:manipulation}
+a:hover,button:hover{filter:brightness(.88)}
+button,summary{cursor:pointer}
+button{font:inherit;color:inherit}
+h1,h2,.brand,.serif{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;font-weight:700}
+h1{font-size:clamp(42px,4.4vw,80px);line-height:1.42;letter-spacing:.04em;margin:20px 0}
+h2{font-size:clamp(30px,3vw,54px);line-height:1.5;margin:12px 0 24px}
+h3{font-size:21px;line-height:1.65}
+small,.small,footer{font-size:13px}
+.wrap{width:min(86%,1190px);margin:auto}
+header,nav,.row,.brand,.actions,.cities,.price,.dock{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+header{padding:17px 5%;justify-content:space-between;background:#fffef9}
+nav,.actions,.btn,.label,.cities{font-size:14px;font-weight:bold}
+nav a,.brand,.btn,.dock a{text-decoration:none}
+.brand{font-size:23px;line-height:1.2;gap:10px}
+.brand small{display:block;font: bold 10px/1.7 sans-serif;letter-spacing:.16em}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:32px;background:#b83f19;color:white;padding:15px 26px;border-radius:40px;line-height:1.6;box-shadow:0 4px 0 #782c141c;font-size:16px}
+.btn:after{content:"→";font:22px Arial}
+nav .btn,.green{background:#125650}
+nav .btn{padding:11px 21px;font-size:14px}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fcfaf3 29%,#fcfaf3ed 36%,#fcfaf300 61%),url(img/ehime.webp) right center/auto 100% no-repeat}
+.hero article{padding:clamp(54px,5vw,94px) 0;width:49%}
+.hero p{max-width:27em;font-size:clamp(16px,1.15vw,21px);font-weight:500}
+.label{color:#24665b;letter-spacing:.12em;display:flex;align-items:center;gap:12px}
+.label:before{content:"";width:29px;height:2px;background:#de5a2d}
+.price{gap:10px;line-height:1.25;margin:30px 0 18px;font-weight:bold;font-size:14px}
+.price strong{font:600 36px/1 Georgia;color:#ae3b16}
+.price span{background:#f7e5d8;padding:6px 10px;color:#943112;border-radius:4px}
+.cities{justify-content:center;padding:21px 4%;background:#124a46;color:white;gap:10px 26px}
+.cities b{color:#fde3a0}
+.band{padding:clamp(65px,7vw,120px) 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.paper{background:#f0f2e8}
+.case{padding:24px 0;border-top:1px solid #b6c6b9}
+.case:last-child{border-bottom:1px solid #b6c6b9}
+.case p,.desc{margin-top:12px}
+.case b{color:#a23c1b;font-size:14px}
+.sample{position:relative;text-align:center}
+.sample img{width:min(83%,400px);height:auto;display:block;margin:auto;box-shadow:0 12px 40px #18342c22}
+.sample a{display:block}
+.sample span{display:inline-block;font-size:14px;margin-top:15px;text-decoration:underline}
+.tabs{margin:26px 0}
+.tabs button{display:block;text-align:left;background:none;border:0;border-bottom:1px solid #aabeb4;width:100%;padding:16px 13px;font-weight:bold}
+.tabs button[aria-pressed=true]{background:#18524b;color:white}
+.tabs button:after{content:"↗";float:right}
+.portrait img{width:100%;display:block;border-radius:50% 50% 4px 4px}
+.portrait{width:min(86%,400px);margin:auto}
+.portrait figcaption{text-align:center;margin-top:18px}
+.portrait b{font-size:26px}
+.dark{color:#fffef7;background:#113e3c}
+.dark .label{color:#ffdfaf}
+.sheet{background:#fffdf6;color:#143e38;padding:clamp(23px,4vw,60px);border-radius:12px}
+.sheet .price{margin:14px 0}
+.sheet strong{font-size:50px}
+.sheet ul{padding:17px 0 17px 21px;border-block:1px solid #ced4c9}
+.sheet .btn{width:100%;margin-top:12px}
+ol{padding-left:1.6em}
+ol li{padding:10px 0 10px 7px}
+li::marker{color:#d96937;font-weight:bold}
+.narrow{max-width:840px}
+summary{list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:bold;padding:20px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋"}
+details[open] summary:after{content:"－"}
+details{border-bottom:1px solid #bdc8bf}
+details p{padding-bottom:25px}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;border-top:1px solid #ccc;padding:12px 6px;overflow-wrap:anywhere}
+th{width:26%}
+footer{padding:32px 0 58px}
+.dock{display:none}
+.tel{font:bold 32px Georgia;text-decoration:none}
+.email{overflow-wrap:anywhere}
+.contact{border-left:1px solid #b8c4b6;padding-left:12%}
+.contact p{margin:6px 0 20px}
+.inquiry{margin-top:22px;display:inline-block;font-weight:bold}
+.actions a{white-space:nowrap}
+
+@media(min-width:1650px){.hero:before{background-size:auto,67% auto}
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #171A16; --surface: #20251F; --ink: #E9EBE5; --muted: #A8ADA2; --line: #394036;
-  --forest: #A3C592; --forest-deep: #C4DDB6; --forest-soft: #2A3526; --leaf: #6F8C61; --soil: #5B4E3B; --soil-line: #C9B79C;
-  --alert: #D8644E; --alert-fg: #1F0D09; --amber: #E8B23A; --amber-fg: #2B2000; --todo: #4A3F12; --todo-fg: #F3E3A0;
-  --on-forest: #171A16; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --paper: #171A16; --surface: #20251F; --ink: #E9EBE5; --muted: #A8ADA2; --line: #394036;
-  --forest: #A3C592; --forest-deep: #C4DDB6; --forest-soft: #2A3526; --leaf: #6F8C61; --soil: #5B4E3B; --soil-line: #C9B79C;
-  --alert: #D8644E; --alert-fg: #1F0D09; --amber: #E8B23A; --amber-fg: #2B2000; --todo: #4A3F12; --todo-fg: #F3E3A0;
-  --on-forest: #171A16; color-scheme: dark }
-* { box-sizing: border-box; }
-body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.85; font-feature-settings: "palt"; -webkit-text-size-adjust: 100%; }
-.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-.narrow { max-width: 720px; }
-h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.45; text-wrap: balance; margin: 0; letter-spacing: .01em; }
-p { margin: 0 0 1em; }
-a { color: var(--forest-deep); }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
-.ph { display: inline-block; }
-.eyebrow { font-size: 13px; letter-spacing: .2em; font-weight: 700; color: var(--forest); }
-.todo { background: var(--todo); color: var(--todo-fg); padding: 0 .35em; border-radius: 4px; font-weight: 700; }
 
-/* ヒーロー */
-.hero { padding-block: 44px 8px; }
-.hero .grid { display: grid; gap: 34px; align-items: center; }
-.hero h1 { font-size: clamp(29px, 5vw, 46px); margin: 14px 0 18px; }
-@media (max-width: 420px) { .hero h1 { font-size: clamp(22px, 7.2vw, 29px); } }  /* 1行目がスマホ幅で折れないように */
-.hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--leaf) 62%); }
-.hero .sub { font-size: clamp(16px, 2.3vw, 19px); max-width: 30em; margin-bottom: 26px; }
-.cta { display: inline-block; font-family: var(--body); font-weight: 700; font-size: 17px; text-decoration: none; background: var(--forest); color: var(--on-forest); padding: 15px 30px; border-radius: 999px; }
-.cta:hover { background: var(--forest-deep); }
-.cta-note { display: block; margin-top: 10px; font-size: 14px; color: var(--muted); }
-.shot { position: relative; max-width: 420px; margin: 0 auto; }
-.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 18px 40px -18px rgba(40, 50, 35, .45); transform: rotate(1.6deg); background: #fff; }
-.shot .tag { position: absolute; left: -10px; bottom: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 13px; line-height: 1.5; box-shadow: 0 8px 20px -12px rgba(40, 50, 35, .5); }
-.chip { display: inline-block; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 0 12px; line-height: 1.8; white-space: nowrap; }
-.hi { background: var(--alert); color: var(--alert-fg); } .mid { background: var(--amber); color: var(--amber-fg); } .lo { background: var(--forest-soft); color: var(--forest-deep); }
-
-/* 断面の線（区切り） */
-.profile { margin-top: 26px; }
-.profile svg { display: block; width: 100%; height: auto; }
-.profile .cap { font-size: 12px; color: var(--muted); text-align: right; margin-top: 2px; }
-
-section { padding-block: 58px; }
-.band { background: var(--surface); border-block: 1px solid var(--line); }
-/* 対象の6市：市の名前を札のように並べる */
-.area { text-align: center; }
-.area .lead { max-width: 34em; margin: 0 auto; text-align: left; }
-.cities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 560px; margin: 26px auto 8px; padding: 0; list-style: none; }
-.cities li { font-family: var(--display); font-weight: 800; font-size: clamp(16px, 4.4vw, 23px); line-height: 1.3; padding: 16px 2px; background: var(--forest-soft); border: 1.5px solid var(--forest); border-radius: 10px; color: var(--forest-deep); white-space: nowrap; }
-.cities-note { font-size: 13px; color: var(--muted); margin: 0 0 30px; }
-.reasons { display: grid; gap: 14px; text-align: left; padding: 0; margin: 0 0 26px; list-style: none; counter-reset: r; }
-.reasons li { counter-increment: r; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; }
-.reasons b { display: block; font-family: var(--display); font-size: 18px; margin-bottom: 6px; }
-.reasons b::before { content: counter(r) "　"; color: var(--forest); }
-.reasons span { font-size: 15px; color: var(--muted); }
-.area .only { font-family: var(--display); font-weight: 800; font-size: clamp(18px, 3.6vw, 24px); margin: 0 0 20px; }
-@media (min-width: 820px) { .reasons { grid-template-columns: repeat(3, 1fr); } }
-.sec-title { font-size: clamp(24px, 4.4vw, 36px); margin: 8px 0 22px; }
-.lead { font-size: 17px; max-width: 34em; }
-
-.worries { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.worries li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; font-size: 16px; line-height: 1.7; }
-.worries b { display: block; font-family: var(--display); font-size: 18px; margin-bottom: 2px; }
-
-.steps3 { display: grid; gap: 26px; counter-reset: s; }
-.steps3 > div { border-top: 3px solid var(--forest); padding-top: 14px; }
-.steps3 h3 { font-size: 21px; margin-bottom: 8px; }
-.steps3 .k { font-size: 13px; font-weight: 700; letter-spacing: .14em; color: var(--forest); }
-.steps3 ul { margin: 8px 0 0; padding-left: 1.2em; font-size: 15px; line-height: 1.75; color: var(--muted); }
-
-.cases { display: grid; gap: 14px; }
-.case { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
-.case h3 { font-size: 19px; margin-bottom: 8px; }
-.case .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 14px; font-variant-numeric: tabular-nums; }
-.case .flow span.a { color: var(--muted); }
-.case p { font-size: 15px; line-height: 1.75; margin: 0; }
-.fine { font-size: 13px; color: var(--muted); line-height: 1.7; }
-
-.viewer { display: grid; gap: 18px; }
-.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-.tabs button { font: inherit; font-weight: 700; font-size: 14px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
-.tabs button[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: var(--on-forest); }
-.page img { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
-.page p { max-width: 620px; margin: 12px auto 0; font-size: 15px; }
-
-.offer { display: grid; gap: 26px; }
-.gets { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.gets li { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr; gap: 2px; }
-.gets b { font-size: 17px; }
-.gets span { font-size: 15px; color: var(--muted); line-height: 1.7; }
-.pricebox { background: var(--forest-soft); border-radius: 8px; padding: 26px 24px; align-self: start; }
-.pricebox .lbl { font-weight: 700; font-size: 14px; letter-spacing: .1em; color: var(--forest-deep); }
-.pricebox .yen { font-family: var(--display); font-weight: 800; font-size: 46px; line-height: 1.2; font-variant-numeric: tabular-nums; margin: 4px 0 2px; }
-.pricebox .yen small { font-size: 16px; font-family: var(--body); font-weight: 700; }
-.pricebox dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 16px 0 20px; font-size: 15px; }
-.pricebox dt { color: var(--muted); } .pricebox dd { margin: 0; font-weight: 700; }
-.pricebox .cta { display: block; text-align: center; }
-
-.how { display: grid; gap: 14px; counter-reset: n; padding: 0; margin: 0; list-style: none; }
-.how li { counter-increment: n; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
-.how li::before { content: counter(n); font-family: var(--display); font-weight: 800; font-size: 22px; width: 44px; height: 44px; border-radius: 50%; background: var(--forest); color: var(--on-forest); display: grid; place-items: center; }
-.how b { display: block; font-size: 17px; } .how span { font-size: 15px; color: var(--muted); }
-
-.who { display: grid; gap: 22px; }
-.who .name { font-family: var(--display); font-size: 24px; font-weight: 800; }
-.who .role { font-size: 14px; color: var(--muted); }
-.who .photo { display: block; width: 100%; max-width: 300px; height: auto; margin-top: 12px; border-radius: 10px; }
-.who .lead-q { font-family: var(--display); font-size: 21px; font-weight: 800; line-height: 1.6; color: var(--ink); }
-blockquote { margin: 0; padding: 0 0 0 18px; border-left: 4px solid var(--leaf); font-size: 16px; }
-
-.limits { margin: 0; padding-left: 1.2em; font-size: 15px; }
-.limits li { margin-bottom: 8px; }
-
-details { border-bottom: 1px solid var(--line); }
-details:first-of-type { border-top: 1px solid var(--line); }
-summary { cursor: pointer; font-weight: 700; font-size: 17px; padding: 16px 0 16px 4px; }
-details p { padding: 0 4px 16px; margin: 0; font-size: 15px; }
-
-.final { background: var(--forest); color: var(--on-forest); text-align: center; }
-.final h2 { font-size: clamp(24px, 4.6vw, 36px); margin-bottom: 12px; }
-.final p { max-width: 30em; margin: 0 auto 22px; }
-.final .cta { background: var(--on-forest); color: var(--forest-deep); }
-.final a:focus-visible { outline-color: var(--on-forest); }
-.final .cta-note { color: var(--on-forest); opacity: .85; }
-
-table.law { border-collapse: collapse; width: 100%; font-size: 14px; }
-table.law th, table.law td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: left; vertical-align: top; line-height: 1.7; }
-table.law th { width: 9.5em; color: var(--muted); font-weight: 700; }
-footer { padding-block: 26px 90px; font-size: 13px; color: var(--muted); }
-
-.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--surface); border-top: 1px solid var(--line);
-  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.bar span { font-size: 13px; line-height: 1.4; font-weight: 700; }
-.bar .cta { padding: 10px 20px; font-size: 15px; white-space: nowrap; }
-
-@media (min-width: 820px) {
-  .hero .grid { grid-template-columns: 1.15fr .85fr; }
-  .worries { grid-template-columns: 1fr 1fr; }
-  .steps3 { grid-template-columns: repeat(3, 1fr); }
-  .cases { grid-template-columns: 1fr 1fr; }
-  .offer { grid-template-columns: 1.2fr .8fr; }
-  .who { grid-template-columns: .8fr 1.2fr; }
-  .bar { display: none; }
-  footer { padding-bottom: 40px; }
+@media(max-width:1100px){.hero:before{background-position:center,left 33vw center;background-size:auto,auto 100%}
+.hero article{width:55%}
+nav>a:not(.btn){display:none}
+.grid{gap:5%}
+.wrap{width:89%}
 }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-/* パターンB：値引きの見せ方 */
-.deal { margin: 14px 0 12px; padding: 16px 16px 14px; border-radius: 14px; background: var(--surface); border: 2px solid var(--alert); }
-.deal-tag { display: inline-block; background: var(--alert); color: #fff; font-weight: 700; font-size: 14px; letter-spacing: .06em; border-radius: 999px; padding: 2px 14px; }
-.deal-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; }
-.deal .k { display: block; font-size: 12.5px; color: var(--muted); font-weight: 700; letter-spacing: .04em; }
-.deal .was s { font-family: var(--display); font-size: 22px; font-weight: 800; color: var(--muted); text-decoration-thickness: 2px; text-decoration-color: var(--alert); font-variant-numeric: tabular-nums; }
-.deal .was small, .deal .now small { font-size: 13px; font-family: var(--body); font-weight: 700; margin-left: 2px; }
-.deal .arrow { font-size: 26px; color: var(--alert); font-weight: 700; line-height: 1; }
-.deal .now .k { color: var(--alert); }
-.deal .now b { font-family: var(--display); font-size: 44px; font-weight: 800; line-height: 1.1; color: var(--alert); font-variant-numeric: tabular-nums; }
-.deal .off { margin-top: 8px; display: inline-block; background: var(--alert-soft, #FBE9E5); color: var(--alert); font-weight: 700; font-size: 15px; border-radius: 8px; padding: 2px 10px; }
-.deal .note { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
-.pricebox .deal { margin: 8px 0 4px; background: var(--surface); }
-.pricebox .deal .now b { font-size: 40px; }
-/* 幅がせまい所（スマホ・料金の箱）は、前の値段の下に矢印、その下に今の値段 */
-.pricebox .deal-row { flex-direction: column; align-items: flex-start; gap: 0; }
-.pricebox .deal .arrow { transform: rotate(90deg); margin: 2px 0 2px 28px; }
-@media (max-width: 520px) {
-  .deal-row { flex-direction: column; align-items: flex-start; gap: 0; }
-  .deal .arrow { transform: rotate(90deg); margin: 2px 0 2px 28px; }
+@media(max-width:820px){.grid{grid-template-columns:1fr;gap:36px}
+.wrap{width:88%}
+.hero article{width:100%;padding:36px 0 0}
+.hero:before{display:none}
+.hero:after{content:"";display:block;height:60vw;background:linear-gradient(#fcfaf3,transparent 23%),url(img/ehime.webp) center 55%/cover;margin-top:4px}
+.hero p{max-width:34em}
+.brand{font-size:18px;gap:6px}
+.brand svg{width:34px}
+.brand small{font-size:9px}
+header{padding:10px 4%;gap:4px;flex-wrap:nowrap}
+nav .btn{padding:10px 15px;font-size:13px;gap:5px}
+nav .btn:after{display:none}
+h1{font-size:clamp(30px,8.9vw,52px);margin:12px 0;line-height:1.43}
+h2{font-size:clamp(25px,6.6vw,36px)}
+.label{font-size:12px}
+.price{margin:19px 0 14px;gap:7px;font-size:12px}
+.price strong{font-size:30px}
+.actions{gap:17px}
+.actions .btn{font-size:14px;padding:14px 18px;gap:13px}
+.actions{font-size:13px}
+.cities{gap:3px 17px;font-size:13px;padding:18px 6%}
+.cities b{width:100%;text-align:center}
+.contact{border:0;padding:0}
+.portrait{max-width:280px}
+.dock{position:fixed;bottom:0;left:0;right:0;background:#fffdf6;padding:8px 4% calc(8px + env(safe-area-inset-bottom));box-shadow:0 -5px 15px #17343012;gap:8px;z-index:5}
+.dock.show{display:flex}
+.dock a{flex:1;padding:11px 0;text-align:center;font-weight:bold;font-size:14px;border-radius:40px;background:#13564f;color:white}
+.dock a+a{background:#b83f19}
+footer{padding-bottom:110px}
+.sheet strong{font-size:40px}
+body{font-size:15px}
+.sample img{width:95%}
 }
-.cta-note s, .bar s { color: var(--muted); font-weight: 400; }
-.final .cta-note s { color: inherit; opacity: .75; }
-.hero .cta-note { font-size: 15px; color: var(--ink); }
-.hero .cta-note .tag { display: inline-block; background: var(--alert); color: #fff; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 0 10px; margin-right: 6px; }
-.hero .cta-note b { color: var(--alert); font-family: var(--display); font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.bar b { color: var(--alert); }
-</style>
-</head>
-<body>
 
-<header class="hero"><div class="wrap">
-  <div class="grid">
-    <div>
-      <div class="eyebrow">立地防災カルテ　愛媛県の6市限定</div>
-      <h1><span class="ph">買う前に、</span><br><span class="ph">この土地の<em>「もしも」</em>を</span><span class="ph">見ておく。</span></h1>
-      <p class="sub">住所ひとつで、この土地の水・揺れ・地盤を調べます。建築士で防災士の工務店が、分かったことを建て方・備え・避難に置き換えてお渡しします。</p>
-      <a class="cta" href="#apply">この土地の「もしも」を見ておく</a>
-      <span class="cta-note"><span class="tag">先着5組だけ</span><s>39,800円</s> → <b>19,800</b>円（税込）</span>
-      <p class="fine" style="margin:14px 0 0">対象の地域：<span class="ph">愛媛県の</span><span class="ph">新居浜市・</span><span class="ph">西条市・</span><span class="ph">四国中央市・</span><span class="ph">今治市・</span><span class="ph">東温市・</span><span class="ph">松山市</span></p>
-    </div>
-    <div class="shot">
-      <img src="img/karte-1.jpg" alt="立地防災カルテの見本。1ページ目に、災害ごとの評価と洪水の地図が載っている" width="868" height="1228">
-      <div class="tag">洪水 <span class="chip hi">高い</span>　液状化 <span class="chip hi">高い</span><br>土砂災害 <span class="chip lo">低い</span>　津波 <span class="chip lo">低い</span></div>
-    </div>
-  </div>
-  <div class="profile" aria-hidden="true">
-    <svg viewBox="0 0 1200 150" preserveAspectRatio="none" role="img">
-      <path d="M0.0,117.9 L10.0,115.6 L20.0,115.6 L30.0,115.3 L40.0,114.2 L50.0,113.4 L60.0,113.4 L70.0,112.8 L80.0,111.2 L90.0,108.1 L100.0,108.6 L110.0,109.5 L120.0,109.5 L130.0,104.7 L140.0,100.3 L150.0,96.9 L160.0,98.3 L170.0,102.5 L180.0,105.3 L190.0,104.7 L200.0,98.9 L210.0,98.6 L220.0,100.5 L230.0,103.6 L240.0,103.9 L250.0,105.6 L260.0,107.0 L270.0,105.6 L280.0,107.2 L290.0,105.8 L300.0,102.5 L310.0,102.2 L320.0,103.1 L330.0,104.2 L340.0,102.2 L350.0,103.6 L360.0,103.9 L370.0,101.9 L380.0,101.7 L390.0,99.4 L400.0,99.4 L410.0,99.1 L420.0,99.7 L430.0,100.5 L440.0,99.1 L450.0,99.1 L460.0,98.6 L470.0,96.1 L480.0,95.2 L490.0,94.1 L500.0,93.0 L510.0,94.1 L520.0,95.5 L530.0,92.4 L540.0,86.6 L550.0,82.1 L560.0,82.1 L570.0,82.7 L580.0,80.2 L590.0,75.1 L600.0,73.5 L610.0,75.1 L620.0,72.6 L630.0,71.5 L640.0,71.8 L650.0,73.7 L660.0,71.8 L670.0,70.7 L680.0,68.2 L690.0,62.6 L700.0,58.4 L710.0,60.6 L720.0,61.2 L730.0,130.7 L740.0,136.0 L750.0,84.1 L760.0,57.8 L770.0,54.2 L780.0,62.0 L790.0,65.9 L800.0,67.0 L810.0,65.1 L820.0,63.7 L830.0,60.3 L840.0,58.4 L850.0,59.8 L860.0,59.2 L870.0,56.1 L880.0,53.9 L890.0,51.7 L900.0,51.7 L910.0,51.7 L920.0,52.0 L930.0,55.0 L940.0,56.4 L950.0,55.3 L960.0,52.0 L970.0,53.4 L980.0,54.5 L990.0,55.0 L1000.0,55.3 L1010.0,54.5 L1020.0,55.6 L1030.0,58.7 L1040.0,48.9 L1050.0,47.2 L1060.0,51.1 L1070.0,54.8 L1080.0,53.9 L1090.0,56.1 L1100.0,63.1 L1110.0,64.2 L1120.0,42.2 L1130.0,43.6 L1140.0,44.4 L1150.0,44.7 L1160.0,40.0 L1170.0,38.0 L1180.0,46.7 L1190.0,47.2 L1200.0,44.1 L1200,150 L0,150 Z" fill="var(--soil)" opacity=".7"></path>
-      <path d="M0.0,117.9 L10.0,115.6 L20.0,115.6 L30.0,115.3 L40.0,114.2 L50.0,113.4 L60.0,113.4 L70.0,112.8 L80.0,111.2 L90.0,108.1 L100.0,108.6 L110.0,109.5 L120.0,109.5 L130.0,104.7 L140.0,100.3 L150.0,96.9 L160.0,98.3 L170.0,102.5 L180.0,105.3 L190.0,104.7 L200.0,98.9 L210.0,98.6 L220.0,100.5 L230.0,103.6 L240.0,103.9 L250.0,105.6 L260.0,107.0 L270.0,105.6 L280.0,107.2 L290.0,105.8 L300.0,102.5 L310.0,102.2 L320.0,103.1 L330.0,104.2 L340.0,102.2 L350.0,103.6 L360.0,103.9 L370.0,101.9 L380.0,101.7 L390.0,99.4 L400.0,99.4 L410.0,99.1 L420.0,99.7 L430.0,100.5 L440.0,99.1 L450.0,99.1 L460.0,98.6 L470.0,96.1 L480.0,95.2 L490.0,94.1 L500.0,93.0 L510.0,94.1 L520.0,95.5 L530.0,92.4 L540.0,86.6 L550.0,82.1 L560.0,82.1 L570.0,82.7 L580.0,80.2 L590.0,75.1 L600.0,73.5 L610.0,75.1 L620.0,72.6 L630.0,71.5 L640.0,71.8 L650.0,73.7 L660.0,71.8 L670.0,70.7 L680.0,68.2 L690.0,62.6 L700.0,58.4 L710.0,60.6 L720.0,61.2 L730.0,130.7 L740.0,136.0 L750.0,84.1 L760.0,57.8 L770.0,54.2 L780.0,62.0 L790.0,65.9 L800.0,67.0 L810.0,65.1 L820.0,63.7 L830.0,60.3 L840.0,58.4 L850.0,59.8 L860.0,59.2 L870.0,56.1 L880.0,53.9 L890.0,51.7 L900.0,51.7 L910.0,51.7 L920.0,52.0 L930.0,55.0 L940.0,56.4 L950.0,55.3 L960.0,52.0 L970.0,53.4 L980.0,54.5 L990.0,55.0 L1000.0,55.3 L1010.0,54.5 L1020.0,55.6 L1030.0,58.7 L1040.0,48.9 L1050.0,47.2 L1060.0,51.1 L1070.0,54.8 L1080.0,53.9 L1090.0,56.1 L1100.0,63.1 L1110.0,64.2 L1120.0,42.2 L1130.0,43.6 L1140.0,44.4 L1150.0,44.7 L1160.0,40.0 L1170.0,38.0 L1180.0,46.7 L1190.0,47.2 L1200.0,44.1" fill="none" stroke="var(--soil-line)" stroke-width="2" vector-effect="non-scaling-stroke"></path>
-      <line x1="600.0" y1="0" x2="600.0" y2="150" stroke="var(--alert)" stroke-width="1.5" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"></line>
-      <circle cx="600.0" cy="73.5" r="7" fill="var(--alert)"></circle>
-    </svg>
-    <div class="cap">見本の土地（新居浜市）の実際の断面。赤い点が対象地、標高7.3m。カルテにはこの図も載ります。</div>
-  </div>
-</div></header>
-
-<section class="band area" id="area"><div class="wrap">
-  <div class="eyebrow">愛媛の6市の方へ</div>
-  <h2 class="sec-title"><span class="ph">全国ではなく、</span><span class="ph">地元・愛媛の6市だけで</span><span class="ph">始めます。</span></h2>
-  <p class="lead">ささき建設は、愛媛県四国中央市の工務店です。立地防災カルテは、まず同じ愛媛の、次の6市の土地だけをお受けします。</p>
-  <ul class="cities">
-    <li>新居浜市</li><li>西条市</li><li>四国中央市</li><li>今治市</li><li>東温市</li><li>松山市</li>
-  </ul>
-  <p class="cities-note">この6市にお住まいの方、この6市で土地をお探しの方へのご案内です。</p>
-  <ul class="reasons">
-    <li><b>同じ県の工務店が読みます</b><span>どの土地にも同じ文が並ぶ診断ではありません。愛媛で家を建てている工務店が、建てる側の目で、その土地のための文章を書きます。</span></li>
-    <li><b>活断層とため池まで見ます</b><span>愛媛県には中央構造線断層帯が東西に通っています。実際に調べた土地でも、活断層までの距離や、隣のため池が主題になりました。</span></li>
-    <li><b>市の資料を1枚ずつ読みます</b><span>大雨で排水が追いつかない浸水の想定図など、市ごとに出している資料まで読みます。公開されていない項目は「未確認」とお伝えします。</span></li>
-  </ul>
-  <p class="lead" style="margin-bottom:22px">現地の確認や、お会いしてのご説明をご希望の方は、別途ご相談ください（カルテの料金には含まれません）。</p>
-  <p class="only"><span class="ph">先行モニターは、</span><span class="ph">この6市の土地にかぎり、</span><span class="ph">先着5組です。</span></p>
-  <a class="cta" href="#apply">先行モニターに申し込む</a>
-</div></section>
-
-<section><div class="wrap">
-  <div class="eyebrow">こんなところで</div>
-  <h2 class="sec-title"><span class="ph">地図を見たあと、</span><span class="ph">止まっていませんか</span></h2>
-  <ul class="worries">
-    <li><b>色がついていた。</b>買うのをやめるべきか、建て方で何とかなるのか、判断がつかない。</li>
-    <li><b>色がついていなかった。</b>それで安心していいのか、誰も教えてくれない。</li>
-    <li><b>説明は契約の直前だった。</b>不動産会社から書類で聞いたけれど、もう引き返しにくかった。</li>
-    <li><b>防災グッズは買った。</b>でも、この家でまず何をすべきかは分からないまま。</li>
-  </ul>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <div class="eyebrow">このカルテがすること</div>
-  <h2 class="sec-title"><span class="ph">調べて終わりにしません。</span><span class="ph">建て方に置き換えます。</span></h2>
-  <p class="lead">災害リスクの地図は、無料で誰でも見られます。足りないのは「それで、この家はどうすればいいか」の答えです。家を建てる側の目で、土地を読みます。</p>
-  <div class="steps3" style="margin-top:30px">
-    <div><div class="k">1　土地を読む</div><h3><span class="ph">地形、履歴、</span><span class="ph">そしてハザードマップ</span></h3>
-      <ul><li>洪水・内水・高潮・土砂災害・揺れやすさ・液状化・津波・火災を、高い／中程度／低いで評価</li><li>標高と断面、昔の空中写真、近くの活断層</li><li>色のついていない場所も、まわりとの高さの差から確かめます</li></ul></div>
-    <div><div class="k">2　建物に置き換える</div><h3>この土地なら、こう建てる</h3>
-      <ul><li>地盤の高さと基礎の高さ</li><li>電気や設備を置く高さ</li><li>耐震等級、地盤調査で調べる項目</li><li>家具が倒れてこない間取り</li></ul></div>
-    <div><div class="k">3　暮らしに落とす</div><h3>逃げるのか、とどまるのか</h3>
-      <ul><li>大雨のとき・地震のときの避難の要否</li><li>避難先の候補と、そこが浸水する想定かどうか</li><li>ご家族の人数に合わせた備蓄の数</li><li>検討したい保険</li></ul></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="eyebrow">実際に調べて分かったこと</div>
-  <h2 class="sec-title"><span class="ph">地図の色だけでは、</span><span class="ph">見えないことがあります</span></h2>
-  <div class="cases">
-    <div class="case"><h3><span class="ph">住所の点から30mずれると、</span><span class="ph">洪水の想定が変わった</span></h3>
-      <div class="flow"><span class="chip mid">0.5m未満</span><span class="a">→ 区画の位置で調べ直すと →</span><span class="chip hi">0.5〜3.0m</span></div>
-      <p>住所で検索した点と、実際の区画は少し離れていました。登記所の地図から区画の位置を出して調べ直しています。</p></div>
-    <div class="case"><h3><span class="ph">近くの避難場所が、</span><span class="ph">すべて浸水の想定の中にあった</span></h3>
-      <div class="flow"><span class="a">近い3か所</span><span class="chip hi">0.5〜3.0m</span><span class="a">→ 約1km先の高台</span><span class="chip lo">想定なし</span></div>
-      <p>平屋で上の階へ逃げられない計画でした。避難先を、色のつかない高台の方面に決め直しました。</p></div>
-    <div class="case"><h3><span class="ph">ハザードマップはすべて区域外。</span><span class="ph">活断層が約270m先だった</span></h3>
-      <div class="flow"><span class="a">洪水・土砂・津波</span><span class="chip lo">低い</span><span class="a">／活断層まで</span><span class="chip hi">約270m</span></div>
-      <p>水害の心配は少ない高台でした。国の活断層図を重ねて分かったことを、耐震等級の計画に反映します。</p></div>
-    <div class="case"><h3><span class="ph">液状化の評価が、</span><span class="ph">資料によって逆だった</span></h3>
-      <div class="flow"><span class="a">県の想定</span><span class="chip hi">高い</span><span class="a">／別の資料</span><span class="chip lo">低い</span></div>
-      <p>食い違いは隠さず、そのままお伝えします。厳しいほうで評価し、地盤調査で確かめる項目として挙げます。</p></div>
-  </div>
-  <p class="fine" style="margin-top:14px">いずれも、ささき建設が愛媛県内の土地で実際に調べた例です。場所は伏せています。</p>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <div class="eyebrow">お渡しするカルテ（見本）</div>
-  <h2 class="sec-title"><span class="ph">A4で3ページ。</span><span class="ph">地図と、やることが</span><span class="ph">載っています</span></h2>
-  <div class="viewer">
-    <div class="tabs" role="group" aria-label="見本のページ">
-      <button type="button" data-p="1" aria-pressed="true">1　評価と洪水</button>
-      <button type="button" data-p="2" aria-pressed="false">2　土地と地震</button>
-      <button type="button" data-p="3" aria-pressed="false">3　建て方と備え</button>
-    </div>
-    <div class="page" data-p="1"><img src="img/karte-1.jpg" alt="見本カルテ1ページ目" width="868" height="1228" loading="lazy"><p>この土地をひとことで言うと何か。災害ごとの評価と、避難の必要性。洪水の地図は2つの想定を並べます。</p></div>
-    <div class="page" data-p="2" hidden><img src="img/karte-2.jpg" alt="見本カルテ2ページ目" width="868" height="1228" loading="lazy"><p>土地の高さと断面、昔の空中写真、地震の揺れやすさ。土地の成り立ちから読みます。</p></div>
-    <div class="page" data-p="3" hidden><img src="img/karte-3.jpg" alt="見本カルテ3ページ目" width="868" height="1228" loading="lazy"><p>建物でできること、避難の決めごと、備え、保険。避難先の候補と、備蓄の数も載ります。</p></div>
-  </div>
-  <p class="fine" style="margin-top:14px">見本は、新居浜市役所の場所を「家を建てる土地」に見立てて作成したものです。</p>
-</div></section>
-
-<section id="offer"><div class="wrap">
-  <div class="eyebrow">お届けするもの</div>
-  <h2 class="sec-title"><span class="ph">カルテと、</span><span class="ph">建築士による説明</span></h2>
-  <div class="offer">
-    <ul class="gets">
-      <li><b>立地防災カルテ（PDF・A4で3ページ）</b><span>災害ごとの評価、地図、土地の成り立ち、建て方・避難・備えの提案。</span></li>
-      <li><b>オンラインでの説明（30分）</b><span>建築士で防災士の担当者が、画面にカルテを映しながらご説明し、ご質問にお答えします。Google Meet を使います。Googleのアカウントは要りません。</span></li>
-      <li><b>スマホで見られるカルテ</b><span>地図の切り替えや拡大ができます。ご家族と一緒に見返せます。</span></li>
-      <li><b>ご家族に合わせた備蓄リスト</b><span>人数と日数から、水・食料・非常用トイレなどの必要な数を出します。</span></li>
-      <li><b>公式の地図へのリンク集</b><span>その土地の位置で開く、重ねるハザードマップや地理院地図へのリンクです。</span></li>
-    </ul>
-    <div class="pricebox">
-      <div class="deal">
-  <span class="deal-tag">先着5組だけ</span>
-  <div class="deal-row">
-    <div class="was"><span class="k">モニター終了後の価格</span><s>39,800</s><small>円（税込）</small></div>
-    <div class="arrow" aria-hidden="true">→</div>
-    <div class="now"><span class="k">先行モニター価格</span><b>19,800</b><small>円（税込）</small></div>
-  </div>
-  <span class="off">20,000円おトク</span>
+@media(max-width:380px){.actions{gap:11px}
+.actions .btn{gap:6px;padding:13px}
+.brand{font-size:16px}
+.price span{padding:5px}
+.sheet{padding:18px}
+}
+@media(min-width:821px) and (max-width:1200px){.hero:before{background-position:center, right -6vw center;background-size:auto,auto 100%;background-image:linear-gradient(90deg,#fcfaf3 29%,#fcfaf3ed 40%,#fcfaf300 65%),url(img/ehime.webp)}
+.hero p{max-width:24em}
+.hero article{width:51%}
+}
+@media(min-width:821px) and (max-width:960px){.hero:before{background-position:center,right -13vw center}
+.hero p{font-size:15px}
+.actions{gap:12px}
+.actions .btn{font-size:14px;gap:10px}
+.hero h1{font-size:39px}
+}
+@media(min-width:1650px){.hero:before{background-size:auto,auto 100%;background-position:center, left calc(50vw - 280px) center}
+}
+@media(min-width:821px){.grid h2{font-size:min(2.48vw,36px)}}@media(max-width:820px){.grid h2{font-size:clamp(20px,5.9vw,34px)}} </style></head><body id="top"><header><a class="brand" href="#top"><svg viewBox="0 0 50 50" width="45" height="45" aria-hidden="true"><path d="M3 25L24 6 46 25M10 22V43H39V22M10 34Q18 29 25 34T39 34" stroke="#18544f" stroke-width="4" fill="none"/><circle cx="25" cy="23" r="5" fill="#da5121"/></svg><span>立地防災カルテ<small>ささき建設株式会社</small></span></a><nav><a href="#sample">カルテの見本</a><a href="#fee">料金と流れ</a><a href="#faq">よくある質問</a><a class="btn" href="#ask">お問い合わせ</a></nav></header><main><div class="hero"><div class="wrap"><article><div class="label">愛媛県の６市限定　建築士 × 防災士</div>
+<h1>この土地に、<br>平屋を建てても<br>大丈夫だろうか。</h1><p>大雨のとき、家の前の道は通れる？<br>床はどこまで高くする？　建築士で防災士の佐々木が、候補地の災害リスクを調べ、家の建て方と避難のしかたをお伝えします。</p><div class="price"><span>先着５組</span><div><strong>19,800</strong> 円（税込）</div>
 </div>
-      <dl><dt>定員</dt><dd>先着5組</dd><dt>説明</dt><dd>ご入金の確認から7日目以降の、ご希望の日時</dd><dt>お届け</dt><dd>説明のあと、メールで</dd><dt>地域</dt><dd><span class="ph">愛媛県の</span><span class="ph">新居浜市・</span><span class="ph">西条市・</span><span class="ph">四国中央市・</span><span class="ph">今治市・</span><span class="ph">東温市・</span><span class="ph">松山市</span></dd><dt>建物</dt><dd>戸建て・マンション</dd></dl>
-      <a class="cta" href="#apply">申し込みへ進む</a>
-      <p class="fine" style="margin:12px 0 0">モニターの方には、お届け後に感想のアンケートをお願いします。<br>※39,800円（税込）は、先行モニター（先着5組）の受付が終わったあとにお申し込みいただく場合の価格です。</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="band"><div class="wrap narrow">
-  <div class="eyebrow">ご利用の流れ</div>
-  <h2 class="sec-title"><span class="ph">お申し込みから、</span><span class="ph">お届けまで</span></h2>
-  <ol class="how">
-    <li><div><b>地図にピンを立てて申し込む</b><span>申し込みページの地図で、調べたい土地の上にピンを立てます。住所と、気になっていることを書いて送ります。</span></div></li>
-    <li><div><b>代金を振り込む</b><span>メールで振込先をお知らせします。お申し込みから5日以内にお振り込みください。ご入金を確かめてから、調査を始めます。</span></div></li>
-    <li><div><b>説明の日時が決まる</b><span>ご希望の日時から決めて、Google Meet のリンクをメールでお送りします。カルテの準備のため、ご入金の確認から7日目以降の日になります。</span></div></li>
-    <li><div><b>オンラインで説明を受ける</b><span>30分。画面にカルテを映しながら、建て方や備えのご質問にお答えします。</span></div></li>
-    <li><div><b>カルテが届く</b><span>説明のあとに、PDFとスマホ版をメールでお送りします。</span></div></li>
-  </ol>
-</div></section>
-
-<section><div class="wrap">
-  <div class="who">
-    <div><div class="eyebrow">つくる人</div>
-      <img class="photo" src="img/owner.jpg" alt="佐々木 佳範の写真" width="560" height="644" loading="lazy">
-      <div class="name" style="margin-top:14px">佐々木 佳範</div>
-      <div class="role">ささき建設株式会社 代表／建築士・防災士<br>地元は新居浜市。<br>愛媛県四国中央市で創業37年、新築とリノベーションを手がける工務店です。<br>一級建築士事務所（愛媛県知事登録 第2494号）</div></div>
-    <blockquote><p class="lead-q">このふるさとが好きだから、<br>この土地のことを、まっすぐお伝えしたい。</p>
-      <p>地元は新居浜市。会社は、となりの四国中央市で創業37年になります。どちらも、山と瀬戸内の海にはさまれた町です。山からの水は川になって町を流れ、海ぞいには埋め立ての土地が広がります。暮らしやすく、美しい町です。そのぶん、土地ごとに、気をつけたいことが少しずつ違います。</p>
-      <p>私は建築士として家のつくりを考え、防災士として、もしもの日の動き方を考えています。土地のことがわかれば、その両方から答えが出せます。床の高さ、窓の位置、逃げる道、備えを置く場所。土地を知ると、家の形が変わります。</p>
-      <p>ハザードマップは、怖がるための地図ではありません。この土地で長く安心して暮らすための地図です。愛媛で家を建てる人に、建てる側の言葉で、わかりやすくお伝えします。</p></blockquote>
-  </div>
-</div></section>
-
-<section class="band"><div class="wrap narrow">
-  <div class="eyebrow">先にお伝えしておくこと</div>
-  <h2 class="sec-title"><span class="ph">このカルテで、</span><span class="ph">できないこと</span></h2>
-  <ul class="limits">
-    <li>公開されている地図と資料をもとにした<b>目安</b>です。被害が出ないことを保証するものではありません。</li>
-    <li>カルテは、現地に伺わずに作ります。擁壁や隣地の塀など、現地で見ていただきたい点はカルテに挙げます。</li>
-    <li>現地の確認や、お会いしてのご説明は、カルテの料金に含まれません。ご希望の方は、内容と費用を別途ご相談ください。</li>
-    <li>地盤調査の代わりにはなりません。調べたほうがよい項目をお伝えします。</li>
-    <li>不動産取引の重要事項説明の代わりにはなりません。</li>
-    <li>市町村の資料が公開されていない項目は、「未確認」とお伝えします。</li>
-  </ul>
-</div></section>
-
-<section><div class="wrap narrow">
-  <div class="eyebrow">よくあるご質問</div>
-  <h2 class="sec-title">お申し込みの前に</h2>
-  <details><summary>自分でハザードマップを見るのと、何が違いますか</summary><p>地図を1枚ずつ見るだけでは分からない、地形や土地の履歴、まわりとの高さの差、活断層までを合わせて読みます。そのうえで、建て方・避難・備えに置き換えてお渡しします。</p></details>
-  <details><summary>どの地域で頼めますか</summary><p>いまは、<span class="ph">愛媛県の</span><span class="ph">新居浜市・</span><span class="ph">西条市・</span><span class="ph">四国中央市・</span><span class="ph">今治市・</span><span class="ph">東温市・</span><span class="ph">松山市</span>の土地を受け付けています。ほかの地域は、これから順に広げていきます。内水の想定図など、市町村によって公開されていない資料があり、その場合は「未確認」としてお伝えします。</p></details>
-  <details><summary>まだ土地を決めていません</summary><p>候補の土地でお申し込みいただけます。契約の前に知っておくと、選び方も建て方も変えられます。</p></details>
-  <details><summary>いま住んでいる家でも頼めますか</summary><p>はい。建てた年と構造が分かれば、避難の要否と、いまからできる備えをお伝えします。</p></details>
-  <details><summary>現地を見てもらうことや、会って説明を受けることはできますか</summary><p>カルテは現地に伺わずに作り、ご説明はオンラインで行います。現地の確認や、お会いしてのご説明は、カルテの料金に含まれません。ご希望の方は、内容と費用を別途ご相談ください。</p></details>
-  <details><summary>マンションでも頼めますか</summary><p>はい。お住まいの階によって、避難の目安が変わります。お申し込みのときに階数をお知らせください。</p></details>
-  <details><summary>支払いはどうすればよいですか</summary><p>銀行振込です。お申し込みのあと、メールで振込先をお知らせします。ご入金を確かめてから調査を始めます。カルテは、オンラインでのご説明のあとにお送りします。</p></details>
-  <details><summary>リスクが高いと分かったら、どうなりますか</summary><p>「住んではいけない」とお伝えするためのカルテではありません。どのくらいの被害がありうるか、避難が要るのか、何を備えるのかを決めるための資料です。</p></details>
-</div></section>
-
-<section class="final" id="apply"><div class="wrap">
-  <h2><span class="ph">土地を決める前に。</span><span class="ph">家を描く前に。</span></h2>
-  <p>先行モニターは先着5組だけ、<s>39,800円</s>のところ<b>19,800円（税込）</b>です。カルテと、建築士・防災士によるオンライン説明（30分）をお届けします。対象は、<span class="ph">愛媛県の</span><span class="ph">新居浜市・</span><span class="ph">西条市・</span><span class="ph">四国中央市・</span><span class="ph">今治市・</span><span class="ph">東温市・</span><span class="ph">松山市</span>の土地です。</p>
-  <a class="cta" id="applybtn" href="https://karte.sasakikensetu.co.jp/apply.html" target="_blank" rel="noopener">地図で場所を選んで申し込む</a>
-  <span class="cta-note" id="applynote"></span>
-</div></section>
-
-<section><div class="wrap narrow">
-  <details><summary>特定商取引法に基づく表記</summary>
+<div class="actions"><a class="btn" href="#ask">申し込み前に相談する</a><a href="#sample">見本を見る ↓</a></div>
+</article></div>
+</div>
+<div class="cities"><b>調査できる土地</b><span>新居浜市</span><span>西条市</span><span>四国中央市</span><span>今治市</span><span>東温市</span><span>松山市</span></div>
+<section class="wrap band grid" id="cases"><div><div class="label">愛媛県内での調査例</div>
+<h2>たった30ｍで、<br>浸水の想定が変わった。</h2><p>住所を検索して出てきた点と、家を建てる区画が、約30ｍ離れていた事例です。そこで、登記所の地図で区画を確かめ、洪水の地図と重ね直しました。</p><p class="desc">だから、お申し込みのときには、地図で「ここです」と教えていただいています。</p><a class="inquiry" href="#fee">料金と申し込みの流れを見る →</a></div>
+<div><div class="case"><b>事例 01　洪水時の想定浸水深</b><h3>住所の検索地点では 0.5ｍ未満。<br>実際の区画では 0.5〜3.0ｍ。</h3><p>この差は、床の高さや分電盤の位置を決める前に知っておきたい情報です。</p></div>
+<div class="case"><b>事例 02　平屋の避難計画</b><h3>近くの避難場所３か所も、浸水想定区域内に。</h3><p>２階に上がれない平屋の計画でした。近さだけで決めず、約１km先の高台まで範囲を広げ、避難先を見直しました。</p></div>
+</div>
+</section>
+<section class="paper" id="sample"><div class="wrap band grid"><div><div class="label">新居浜市の見本を読む</div>
+<h2>土地を見に行く日に、<br>持っていきたい３枚。</h2><p>ご家族で気になるところを見比べてみてください。住宅会社との打ち合わせでも、設計の相談に使えます。</p><div class="tabs" role="group" aria-label="見本のページ"><button aria-pressed="true">01　水害と災害ごとの評価</button><button aria-pressed="false">02　地形と地震のリスク</button><button aria-pressed="false">03　建て方・避難先・備蓄</button></div>
+<p id="hint" aria-live="polite">洪水の地図で、敷地から周辺の道路まで、どこに浸水が想定されるかを確認できます。</p><p class="small desc">新居浜市役所の場所を住宅用地に見立てた見本です。</p></div>
+<figure class="sample"><a id="zoom" href="img/karte-1.jpg" target="_blank" rel="noopener"><img id="page" src="img/karte-1.jpg" width="868" height="1228" alt="カルテ見本 1ページ目"><span>＋ 大きく見る（別画面）</span></a></figure></div>
+</section>
+<section class="wrap band grid"><figure class="portrait"><img src="img/owner.jpg" loading="lazy" alt="佐々木佳範"><figcaption>建築士・防災士　<b class="serif">佐々木 佳範</b><br><small>ささき建設株式会社 代表</small></figcaption></figure><div><div class="label">私が調べて、直接お話しします</div>
+<h2>ふるさとが好きだから、<br>土地のことを、まっすぐに。</h2><p>私の地元は新居浜市。隣の四国中央市にあるささき建設は、創業37年の工務店です。山が近く、少し走れば瀬戸内の海が見える。この景色が好きです。</p><p class="desc">同じ町でも、川との距離や、道路と敷地の高さの差は一軒ずつ違います。建築士として「どう建てるか」を、防災士として「もしもの日に家族がどう動くか」を考えます。</p><p class="desc">候補の土地も、いまお住まいの家も、気になっていることから聞かせてください。</p><a href="#ask" class="inquiry">佐々木に相談する →</a></div>
+</section>
+<section class="dark" id="fee"><div class="wrap band grid"><div><div class="label">料金とお届けまでの流れ</div>
+<h2>地図で場所を選んだら、<br>あとは私が調べます。</h2><ol><li><b>候補地を地図で指定</b><br>住所または地番を入れ、ピンを合わせます。オンライン説明の希望日時もお知らせください。</li><li><b>銀行振込でお支払い</b><br>メールに記載の口座へ、お申し込みから５日以内にお振り込みください。入金確認後に調査を始めます。</li><li><b>オンラインで相談し、メールで受け取り</b><br>入金確認から７日目以降に、Google Meetで30分ご説明します。終了後、カルテをメールでお送りします。</li></ol></div>
+<div class="sheet"><h3>立地防災カルテ</h3><div class="price"><span>先行モニター・先着５組</span></div>
+<div class="price"><strong>19,800</strong>円（税込）</div>
+モニター受付終了後 39,800円（税込）<ul><li>土地ごとのカルテ（A4・３ページのPDF）</li><li>建築士・防災士によるオンライン説明30分</li><li>スマホ版カルテと公式地図へのリンク</li><li>ご家族の人数に合わせた備蓄リスト</li></ul><p class="small">振込手数料・通信料はお客様負担です。現地確認や対面でのご説明は別途ご相談ください。</p><a class="btn" href="https://karte.sasakikensetu.co.jp/apply.html">地図で場所を選んで申し込む</a></div>
+</div>
+</section>
+<section class="wrap narrow band" id="faq"><div class="label">ご確認いただきたいこと</div>
+<h2>よくあるご質問</h2><p>公開資料に基づく目安で、被害が出ないことを保証するものではありません。現地調査・地盤調査・不動産取引の重要事項説明の代わりにはなりません。資料がない項目は「未確認」とお伝えします。</p><br><details><summary>自分でハザードマップを見るのと、何が違いますか</summary><p>地図を1枚ずつ見るだけでは分からない、地形や土地の履歴、まわりとの高さの差、活断層までを合わせて読みます。そのうえで、建て方・避難・備えに置き換えてお渡しします。</p></details><details><summary>どの地域で頼めますか</summary><p>いまは、<span class="ph">愛媛県の</span><span class="ph">新居浜市・</span><span class="ph">西条市・</span><span class="ph">四国中央市・</span><span class="ph">今治市・</span><span class="ph">東温市・</span><span class="ph">松山市</span>の土地を受け付けています。ほかの地域は、これから順に広げていきます。内水の想定図など、市町村によって公開されていない資料があり、その場合は「未確認」としてお伝えします。</p></details><details><summary>まだ土地を決めていません</summary><p>候補の土地でお申し込みいただけます。契約の前に知っておくと、選び方も建て方も変えられます。</p></details><details><summary>いま住んでいる家でも頼めますか</summary><p>はい。建てた年と構造が分かれば、避難の要否と、いまからできる備えをお伝えします。</p></details><details><summary>現地を見てもらうことや、会って説明を受けることはできますか</summary><p>カルテは現地に伺わずに作り、ご説明はオンラインで行います。現地の確認や、お会いしてのご説明は、カルテの料金に含まれません。ご希望の方は、内容と費用を別途ご相談ください。</p></details><details><summary>マンションでも頼めますか</summary><p>はい。お住まいの階によって、避難の目安が変わります。お申し込みのときに階数をお知らせください。</p></details><details><summary>支払いはどうすればよいですか</summary><p>銀行振込です。お申し込みのあと、メールで振込先をお知らせします。ご入金を確かめてから調査を始めます。カルテは、オンラインでのご説明のあとにお送りします。</p></details><details><summary>リスクが高いと分かったら、どうなりますか</summary><p>「住んではいけない」とお伝えするためのカルテではありません。どのくらいの被害がありうるか、避難が要るのか、何を備えるのかを決めるための資料です。</p></details></section>
+<section class="paper" id="ask"><div class="wrap band grid"><div><div class="label">お申し込み前のお問い合わせ</div>
+<h2>「この土地も調べられる？」<br>その一言からどうぞ。</h2><p>土地のある市と、気になっていることを一つ教えてください。購入前の土地、２階建ての計画、今のお住まいについてもご相談いただけます。</p></div>
+<div class="contact"><b>お電話でのお問い合わせ</b><br><a class="tel" href="tel:0896295811">0896-29-5811</a><p>受付 9時〜19時 ／ ささき建設株式会社</p><a class="btn green" href="mailto:sasakikensetu.en@gmail.com?subject=%E7%AB%8B%E5%9C%B0%E9%98%B2%E7%81%BD%E3%82%AB%E3%83%AB%E3%83%86%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B&amp;body=%E5%9C%9F%E5%9C%B0%E3%81%AE%E3%81%82%E3%82%8B%E5%B8%82%EF%BC%9A%0A%E6%B0%97%E3%81%AB%E3%81%AA%E3%82%8B%E3%81%93%E3%81%A8%EF%BC%9A%0A">メールで質問する</a><p class="email">sasakikensetu.en@gmail.com</p><small>メールアプリが開きます。お問い合わせだけで有料のお申し込みが確定することはありません。</small></div>
+</div>
+</section>
+</main><footer class="wrap"><details><summary>特定商取引法に基づく表記</summary>
     <table class="law">
       <tr><th>販売事業者</th><td>ささき建設株式会社（一級建築士事務所 愛媛県知事登録 第2494号）</td></tr>
       <tr><th>運営責任者</th><td>佐々木 佳範</td></tr>
@@ -406,27 +192,10 @@ footer { padding-block: 26px 90px; font-size: 13px; color: var(--muted); }
       <tr><th>提供の時期</th><td>ご入金の確認から7日目以降の、ご希望の日時にオンラインでご説明し、そのあとカルテをメールでお送りします。</td></tr>
       <tr><th>キャンセル・返金</th><td>調査を始める前のキャンセルは、全額を返金します。オンラインでのご説明のあとの返金はお受けできません。調査を始めてからご説明までの間のキャンセルは、ご相談ください。</td></tr>
     </table>
-  </details>
-</div></section>
-
-<footer><div class="wrap narrow">見本カルテの地図は、「ハザードマップポータルサイト」および国土地理院の地理院タイルを加工して作成したものです。<br>© ささき建設株式会社</div></footer>
-
-<div class="bar" id="bar" hidden><span>先着5組だけ　<s>39,800円</s><br>→ <b>19,800円</b>（税込）</span><a class="cta" href="#apply">申し込む</a></div>
-
+  </details><br>見本の地図はハザードマップポータルサイト・国土地理院の地理院タイルを加工して作成しています。冒頭の風景はイメージです。<br>© ささき建設株式会社</footer><div class="dock"><a href="#ask">問い合わせる</a><a href="#fee">料金・申し込み</a></div>
 <script>
-(function () {
-  var tabs = document.querySelectorAll('.tabs button'), pages = document.querySelectorAll('.page');
-  tabs.forEach(function (b) { b.addEventListener('click', function () {
-    tabs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    pages.forEach(function (p) { p.hidden = p.getAttribute('data-p') !== b.getAttribute('data-p'); });
-  }); });
-  var btn = document.getElementById('applybtn'), note = document.getElementById('applynote');
-  if (!btn.getAttribute('href')) { btn.removeAttribute('href'); btn.removeAttribute('target'); btn.setAttribute('aria-disabled', 'true'); btn.style.opacity = '.6'; note.textContent = '申し込みフォームは準備中です。'; }
-  var bar = document.getElementById('bar'), apply = document.getElementById('apply');
-  function onScroll() { var past = window.scrollY > 520, near = apply.getBoundingClientRect().top < window.innerHeight; bar.hidden = !(past && !near); }
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-})();
-</script>
-
-</body>
-</html>
+const tabs=document.querySelectorAll('.tabs button'),page=document.querySelector('#page'),hint=document.querySelector('#hint'),notes=[hint.textContent,'土地の断面と昔の空中写真を見比べて、周辺の高低差や土地の成り立ちを読み取ります。','建物でできる対策に加えて、避難先の候補や、水・食料などをどれだけ備えるかをまとめます。'];
+tabs.forEach((tab,i)=>tab.onclick=()=>{tabs.forEach(b=>b.setAttribute('aria-pressed',b===tab));page.src='img/karte-'+(i+1)+'.jpg';page.alt='カルテ見本 '+(i+1)+'ページ目';document.querySelector('#zoom').href=page.src;hint.textContent=notes[i]});
+function dock(){document.querySelector('.dock').classList.toggle('show',scrollY>340&&document.querySelector('#ask').getBoundingClientRect().top>innerHeight*.65)}
+addEventListener('scroll',dock,{passive:true});dock()
+</script></body></html>
